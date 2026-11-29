@@ -1,0 +1,6 @@
+{
+  "name": "فندر - لوحة الإدارة",
+  "description": "لوحة إدارة فندر (VNDR) لإدارة المستخدمين والشحنات والطلبات وحساب الأسعار.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
