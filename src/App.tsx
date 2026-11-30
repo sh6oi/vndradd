@@ -19,7 +19,6 @@ import {
   CheckCircle2,
   AlertCircle,
   ArrowLeftRight,
-  Loader2,
 } from 'lucide-react';
 import {
   auth,
@@ -79,7 +78,6 @@ const SECTION_META: Record<
 };
 
 export default function App() {
-  const [authReady, setAuthReady] = useState(false);
   const [currentUser, setCurrentUser] = useState<FirebaseUser | null>(null);
 
   const [activeSection, setActiveSection] = useState<SectionKey>('users');
@@ -164,7 +162,6 @@ export default function App() {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
-      setAuthReady(true);
       if (user) {
         loadAllData();
       } else {
@@ -363,17 +360,6 @@ export default function App() {
   );
 
   const calcIqdValue = (parseFloat(calcUsd) || 0) * USD_TO_IQD_RATE;
-
-  if (!authReady) {
-    return (
-      <div className="min-h-screen bg-[#0C0D10] flex items-center justify-center">
-        <div className="flex items-center gap-3 text-neutral-300">
-          <Loader2 className="w-5 h-5 animate-spin text-[#EAB308]" />
-          <span className="text-sm font-medium">جاري تحميل لوحة الإدارة...</span>
-        </div>
-      </div>
-    );
-  }
 
   if (!currentUser) {
     return <LoginScreen />;
