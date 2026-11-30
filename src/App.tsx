@@ -130,14 +130,18 @@ export default function App() {
   const loadUsers = useCallback(async () => {
     const snapshot = await get(ref(db, 'users'));
     const list = snapshotToArray<UserRecord>(snapshot);
-    list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+    list.sort((a, b) =>
+      String(b.createdAt ?? '').localeCompare(String(a.createdAt ?? ''))
+    );
     setAllUsers(list);
   }, []);
 
   const loadOrders = useCallback(async () => {
     const snapshot = await get(ref(db, 'orders'));
     const list = snapshotToArray<OrderRecord>(snapshot);
-    list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+    list.sort((a, b) =>
+      String(b.createdAt ?? '').localeCompare(String(a.createdAt ?? ''))
+    );
     setAllOrders(list);
   }, []);
 
@@ -306,9 +310,9 @@ export default function App() {
     if (!q) return allUsers;
     return allUsers.filter(
       (u) =>
-        (u.code || '').toLowerCase().includes(q) ||
-        (u.instagram || '').toLowerCase().includes(q) ||
-        (u.province || '').includes(userSearch.trim())
+        String(u.code ?? '').toLowerCase().includes(q) ||
+        String(u.instagram ?? '').toLowerCase().includes(q) ||
+        String(u.province ?? '').includes(userSearch.trim())
     );
   }, [allUsers, userSearch]);
 
@@ -317,9 +321,9 @@ export default function App() {
     if (!q) return allOrders;
     return allOrders.filter(
       (o) =>
-        (o.orderNumber || '').toLowerCase().includes(q) ||
-        (o.shipmentNumber || '').toLowerCase().includes(q) ||
-        (o.userCode || '').toLowerCase().includes(q)
+        String(o.orderNumber ?? '').toLowerCase().includes(q) ||
+        String(o.shipmentNumber ?? '').toLowerCase().includes(q) ||
+        String(o.userCode ?? '').toLowerCase().includes(q)
     );
   }, [allOrders, orderSearch]);
 

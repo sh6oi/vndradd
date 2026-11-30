@@ -127,7 +127,10 @@ export function snapshotToArray<T extends { id: string }>(
   const arr: T[] = [];
   if (snapshot.exists()) {
     snapshot.forEach((child) => {
-      arr.push({ id: child.key as string, ...child.val() });
+      const val = child.val();
+      if (val && typeof val === 'object') {
+        arr.push({ id: child.key as string, ...val });
+      }
     });
   }
   return arr;
@@ -161,8 +164,9 @@ export function sanitizeHttps(url: string): string {
   return match ? match[0] : url.trim();
 }
 
-export function formatNumber(num: number): string {
-  return (Number.isFinite(num) ? num : 0).toLocaleString('en-US');
+export function formatNumber(num: number | string | undefined | null): string {
+  const n = Number(num);
+  return (Number.isFinite(n) ? n : 0).toLocaleString('en-US');
 }
 
 export function isValidPhone(phone: string): boolean {
